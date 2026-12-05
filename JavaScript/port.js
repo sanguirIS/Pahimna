@@ -39,15 +39,22 @@ window.addEventListener("resize", updateProgressBar);
 document.addEventListener("DOMContentLoaded", updateProgressBar);
 
 // Responsive layout handler - fixes the issue where desktop/mobile views don't update
-// when window is resized or when "desktop site" is toggled on mobile
+// when window is resized or when "desktop site" is toggled on mobile.
+// The CSS media queries already handle the layout; this only keeps the
+// sliding nav indicator aligned, and it no-ops unless the
+// desktop/mobile mode actually changed (so the ResizeObserver below
+// can never loop by resizing the document it observes).
+let _lastIsDesktop = null;
 function updateResponsiveLayout() {
   const siteSidebar = document.getElementById('siteSidebar');
   const bottomNav = document.getElementById('bottomNav');
   const moreSheet = document.getElementById('moreSheet');
   const moreOverlay = document.getElementById('moreOverlay');
-  
+
   // Check if viewport is desktop size (>= 992px)
   const isDesktop = window.innerWidth >= 992;
+  if (isDesktop === _lastIsDesktop) return;
+  _lastIsDesktop = isDesktop;
   
   if (siteSidebar) {
     siteSidebar.style.display = isDesktop ? 'flex' : 'none';
@@ -95,6 +102,15 @@ if ('ResizeObserver' in window) {
   });
   resizeObserver.observe(document.documentElement);
 }
+
+// Hide broken images gracefully (replaces inline onerror attributes):
+// if an icon or photo fails to load, hide it instead of showing a
+// broken-image glyph. Capture phase catches img error events.
+document.addEventListener('error', function (e) {
+  if (e.target && e.target.tagName === 'IMG') {
+    e.target.style.display = 'none';
+  }
+}, true);
 
 // Modern 3D tilt for the hero title (info.html): the two stacked lines rotate
 // in 3D space following the mouse, then settle back flat on mouse leave.

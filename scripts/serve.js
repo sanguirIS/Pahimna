@@ -54,24 +54,47 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+// Baseline hardening for every response (mirrors vercel.json).
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+
 function createServer(rootDir) {
   const ROOT = path.resolve(rootDir);
 
   return http.createServer((req, res) => {
-    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    let urlPath;
+    try {
+      urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('400 Bad Request');
+      return;
+    }
     const rel = urlPath === '/' ? 'HOME.html' : urlPath.replace(/^\/+/, '');
+
+    // Never serve dotfiles or VCS metadata (.git, .vscode, ...).
+    const segments = rel.split('/').filter(Boolean);
+    if (segments.some((s) => s.startsWith('.'))) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('403 Forbidden');
+      return;
+    }
 
     // Resolve the requested path and block traversal outside the project root.
     const filePath = path.resolve(ROOT, rel);
     if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
-      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
       res.end('403 Forbidden');
       return;
     }
 
     fs.stat(filePath, (err, stat) => {
       if (err || !stat.isFile()) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
         res.end('404 Not Found - ' + rel);
         return;
       }
@@ -80,6 +103,7 @@ function createServer(rootDir) {
           MIME_TYPES[path.extname(filePath).toLowerCase()] ||
           'application/octet-stream',
         'Content-Length': stat.size,
+        ...SECURITY_HEADERS,
       });
       fs.createReadStream(filePath).pipe(res);
     });

@@ -17,121 +17,140 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 
-const fileInput = document.querySelector(".file-input"),
-filterOptions = document.querySelectorAll(".filter button"),
-filterName = document.querySelector(".filter-info .name"),
-filterValue = document.querySelector(".filter-info .value"),
-filterSlider = document.querySelector(".slider input"),
-rotateOptions = document.querySelectorAll(".rotate button"),
-previewImg = document.querySelector(".preview-img img"),
-resetFilterBtn = document.querySelector(".reset-filter"),
-chooseImgBtn = document.querySelector(".choose-img"),
-saveImgBtn = document.querySelector(".save-img");
+/**
+ * Photo editor (hytemala/pectol.html): filters, rotation/flip,
+ * reset, and save-as-JPEG via canvas.
+ */
+(function () {
+    'use strict';
 
-let brightness = "100", saturation = "100", inversion = "0", grayscale = "0";
-let rotate = 0, flipHorizontal = 1, flipVertical = 1;
+    const fileInput = document.querySelector('.file-input');
+    const filterOptions = document.querySelectorAll('.filter button');
+    const filterName = document.querySelector('.filter-info .name');
+    const filterValue = document.querySelector('.filter-info .value');
+    const filterSlider = document.querySelector('.slider input');
+    const rotateOptions = document.querySelectorAll('.rotate button');
+    const previewImg = document.querySelector('.preview-img img');
+    const resetFilterBtn = document.querySelector('.reset-filter');
+    const chooseImgBtn = document.querySelector('.choose-img');
+    const saveImgBtn = document.querySelector('.save-img');
+    const container = document.querySelector('.container');
 
-const loadImage = () => {
-    let file = fileInput.files[0];
-    if(!file) return;
-    previewImg.src = URL.createObjectURL(file);
-    previewImg.addEventListener("load", () => {
-        resetFilterBtn.click();
-        document.querySelector(".container").classList.remove("disable");
+    // Bail out quietly if this script is ever loaded on the wrong page.
+    if (!fileInput || !previewImg || !filterSlider || !saveImgBtn) return;
+
+    let brightness = '100', saturation = '100', inversion = '0', grayscale = '0';
+    let rotate = 0, flipHorizontal = 1, flipVertical = 1;
+    let objectUrl = null;
+
+    const loadImage = () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        previewImg.src = objectUrl;
+        previewImg.addEventListener('load', () => {
+            if (resetFilterBtn) resetFilterBtn.click();
+            if (container) container.classList.remove('disable');
+        }, { once: true });
+    };
+
+    const applyFilter = () => {
+        previewImg.style.transform = `rotate(${rotate}deg) scale(${flipHorizontal}, ${flipVertical})`;
+        previewImg.style.filter = `brightness(${brightness}%) saturate(${saturation}%) invert(${inversion}%) grayscale(${grayscale}%)`;
+    };
+
+    filterOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            const active = document.querySelector('.filter .active');
+            if (active) active.classList.remove('active');
+            option.classList.add('active');
+            if (filterName) filterName.innerText = option.innerText;
+
+            if (option.id === 'brightness') {
+                filterSlider.max = '200';
+                filterSlider.value = brightness;
+                if (filterValue) filterValue.innerText = `${brightness}%`;
+            } else if (option.id === 'saturation') {
+                filterSlider.max = '200';
+                filterSlider.value = saturation;
+                if (filterValue) filterValue.innerText = `${saturation}%`;
+            } else if (option.id === 'inversion') {
+                filterSlider.max = '100';
+                filterSlider.value = inversion;
+                if (filterValue) filterValue.innerText = `${inversion}%`;
+            } else {
+                filterSlider.max = '100';
+                filterSlider.value = grayscale;
+                if (filterValue) filterValue.innerText = `${grayscale}%`;
+            }
+        });
     });
-}
 
-const applyFilter = () => {
-    previewImg.style.transform = `rotate(${rotate}deg) scale(${flipHorizontal}, ${flipVertical})`;
-    previewImg.style.filter = `brightness(${brightness}%) saturate(${saturation}%) invert(${inversion}%) grayscale(${grayscale}%)`;
-}
+    const updateFilter = () => {
+        if (filterValue) filterValue.innerText = `${filterSlider.value}%`;
+        const selectedFilter = document.querySelector('.filter .active');
+        if (!selectedFilter) return;
 
-filterOptions.forEach(option => {
-    option.addEventListener("click", () => {
-        document.querySelector(".active").classList.remove("active");
-        option.classList.add("active");
-        filterName.innerText = option.innerText;
-
-        if(option.id === "brightness") {
-            filterSlider.max = "200";
-            filterSlider.value = brightness;
-            filterValue.innerText = `${brightness}%`;
-        } else if(option.id === "saturation") {
-            filterSlider.max = "200";
-            filterSlider.value = saturation;
-            filterValue.innerText = `${saturation}%`
-        } else if(option.id === "inversion") {
-            filterSlider.max = "100";
-            filterSlider.value = inversion;
-            filterValue.innerText = `${inversion}%`;
+        if (selectedFilter.id === 'brightness') {
+            brightness = filterSlider.value;
+        } else if (selectedFilter.id === 'saturation') {
+            saturation = filterSlider.value;
+        } else if (selectedFilter.id === 'inversion') {
+            inversion = filterSlider.value;
         } else {
-            filterSlider.max = "100";
-            filterSlider.value = grayscale;
-            filterValue.innerText = `${grayscale}%`;
-        }
-    });
-});
-
-const updateFilter = () => {
-    filterValue.innerText = `${filterSlider.value}%`;
-    const selectedFilter = document.querySelector(".filter .active");
-
-    if(selectedFilter.id === "brightness") {
-        brightness = filterSlider.value;
-    } else if(selectedFilter.id === "saturation") {
-        saturation = filterSlider.value;
-    } else if(selectedFilter.id === "inversion") {
-        inversion = filterSlider.value;
-    } else {
-        grayscale = filterSlider.value;
-    }
-    applyFilter();
-}
-
-rotateOptions.forEach(option => {
-    option.addEventListener("click", () => {
-        if(option.id === "left") {
-            rotate -= 90;
-        } else if(option.id === "right") {
-            rotate += 90;
-        } else if(option.id === "horizontal") {
-            flipHorizontal = flipHorizontal === 1 ? -1 : 1;
-        } else {
-            flipVertical = flipVertical === 1 ? -1 : 1;
+            grayscale = filterSlider.value;
         }
         applyFilter();
+    };
+
+    rotateOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            if (option.id === 'left') {
+                rotate -= 90;
+            } else if (option.id === 'right') {
+                rotate += 90;
+            } else if (option.id === 'horizontal') {
+                flipHorizontal = flipHorizontal === 1 ? -1 : 1;
+            } else {
+                flipVertical = flipVertical === 1 ? -1 : 1;
+            }
+            applyFilter();
+        });
     });
-});
 
-const resetFilter = () => {
-    brightness = "100"; saturation = "100"; inversion = "0"; grayscale = "0";
-    rotate = 0; flipHorizontal = 1; flipVertical = 1;
-    filterOptions[0].click();
-    applyFilter();
-}
+    const resetFilter = () => {
+        brightness = '100'; saturation = '100'; inversion = '0'; grayscale = '0';
+        rotate = 0; flipHorizontal = 1; flipVertical = 1;
+        if (filterOptions[0]) filterOptions[0].click();
+        applyFilter();
+    };
 
-const saveImage = () => {
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    canvas.width = previewImg.naturalWidth;
-    canvas.height = previewImg.naturalHeight;
-    
-    ctx.filter = `brightness(${brightness}%) saturate(${saturation}%) invert(${inversion}%) grayscale(${grayscale}%)`;
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    if(rotate !== 0) {
-        ctx.rotate(rotate * Math.PI / 180);
-    }
-    ctx.scale(flipHorizontal, flipVertical);
-    ctx.drawImage(previewImg, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
-    
-    const link = document.createElement("a");
-    link.download = "image.jpg";
-    link.href = canvas.toDataURL();
-    link.click();
-}
+    const saveImage = () => {
+        if (!previewImg.naturalWidth || !previewImg.naturalHeight) return;
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        canvas.width = previewImg.naturalWidth;
+        canvas.height = previewImg.naturalHeight;
 
-filterSlider.addEventListener("input", updateFilter);
-resetFilterBtn.addEventListener("click", resetFilter);
-saveImgBtn.addEventListener("click", saveImage);
-fileInput.addEventListener("change", loadImage);
-chooseImgBtn.addEventListener("click", () => fileInput.click());
+        ctx.filter = `brightness(${brightness}%) saturate(${saturation}%) invert(${inversion}%) grayscale(${grayscale}%)`;
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        if (rotate !== 0) {
+            ctx.rotate(rotate * Math.PI / 180);
+        }
+        ctx.scale(flipHorizontal, flipVertical);
+        ctx.drawImage(previewImg, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+
+        const link = document.createElement('a');
+        link.download = 'image.jpg';
+        link.href = canvas.toDataURL('image/jpeg', 0.92);
+        link.click();
+    };
+
+    filterSlider.addEventListener('input', updateFilter);
+    if (resetFilterBtn) resetFilterBtn.addEventListener('click', resetFilter);
+    saveImgBtn.addEventListener('click', saveImage);
+    fileInput.addEventListener('change', loadImage);
+    if (chooseImgBtn) chooseImgBtn.addEventListener('click', () => fileInput.click());
+})();

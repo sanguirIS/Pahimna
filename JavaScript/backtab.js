@@ -21,26 +21,27 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  * Smart "Back" button (sub-pages).
  *
  * The sub-pages (password ideas, photo editor, memories, etc.) show a
- * "← Back" link. When that tab was opened as a fresh tab (e.g. from a link),
- * clicking "← Back" closes the tab; otherwise it goes back to the previous
- * page. Falls back to the plain href if JavaScript is unavailable.
+ * "← Back" link. When the previous page is part of this site, clicking
+ * "← Back" goes back to it; otherwise it follows the button's own href
+ * (the main site). Falls back to the plain href if JavaScript is
+ * unavailable.
  */
 document.addEventListener('DOMContentLoaded', function () {
     const backBtns = document.querySelectorAll('.back-btn');
     backBtns.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
-            if (window.history.length > 1) {
+            // Only go back when the previous page is on this site —
+            // history.length alone also counts entries from other
+            // sites, which would strand the visitor off-site.
+            const fromSameSite =
+                document.referrer &&
+                document.referrer.indexOf(window.location.origin) === 0;
+            if (fromSameSite && window.history.length > 1) {
                 window.history.back();
                 return;
             }
-            // Fresh tab (single history entry) — close it; some browsers
-            // refuse, so if the page is still open, head to the main site
-            // (the button's own href already points there).
-            window.close();
-            window.setTimeout(function () {
-                window.location.href = btn.href;
-            }, 200);
+            window.location.href = btn.href;
         });
     });
 });

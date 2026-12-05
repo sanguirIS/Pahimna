@@ -193,15 +193,22 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Responsive layout handler - fixes the issue where desktop/mobile views don't update
-// when window is resized or when "desktop site" is toggled on mobile
+// when window is resized or when "desktop site" is toggled on mobile.
+// The CSS media queries already handle the layout; this only keeps the
+// sliding nav indicator aligned, and it no-ops unless the
+// desktop/mobile mode actually changed (so the ResizeObserver below
+// can never loop by resizing the document it observes).
+let _lastIsDesktop = null;
 function updateResponsiveLayout() {
   const siteSidebar = document.getElementById('siteSidebar');
   const bottomNav = document.getElementById('bottomNav');
   const moreSheet = document.getElementById('moreSheet');
   const moreOverlay = document.getElementById('moreOverlay');
-  
+
   // Check if viewport is desktop size (>= 992px)
   const isDesktop = window.innerWidth >= 992;
+  if (isDesktop === _lastIsDesktop) return;
+  _lastIsDesktop = isDesktop;
   
   if (siteSidebar) {
     siteSidebar.style.display = isDesktop ? 'flex' : 'none';

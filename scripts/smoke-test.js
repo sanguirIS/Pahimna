@@ -42,14 +42,15 @@ const HTML_FILES = [
 ];
 const JS_FILES = [
   'JavaScript/babagi.js', 'JavaScript/backtab.js', 'JavaScript/codis.js', 'JavaScript/port.js',
-  'JavaScript/security.js', 'JavaScript/waiting.js',
-  'hytemala/java/kalkol.js', 'hytemala/java/pswel.js',
+  'JavaScript/security.js', 'JavaScript/theme.js', 'JavaScript/waiting.js',
+  'hytemala/java/bottomnav.js', 'hytemala/java/gallery.js', 'hytemala/java/kalkol.js', 'hytemala/java/pswel.js',
   'scripts/serve.js', 'scripts/smoke-test.js',
 ];
 const CSS_FILES = [
   'design/codi.css', 'design/Ohjie.css', 'design/port.css',
   'design/TRrules.css', 'design/waiting.css',
-  'hytemala/cs/Cousin.css', 'hytemala/cs/jakel.css', 'hytemala/cs/jclsfamily.css',
+  'hytemala/cs/bottomnav.css', 'hytemala/cs/Cousin.css', 'hytemala/cs/gallery.css',
+  'hytemala/cs/jakel.css', 'hytemala/cs/jclsfamily.css',
   'hytemala/cs/pser.css', 'hytemala/cs/stibsisone.css',
 ];
 
@@ -61,10 +62,17 @@ const HTTP_TARGETS = [
   { path: '/info.html', status: 200 },
   { path: '/terms&regulation.html', status: 200 },
   { path: '/waiting.html', status: 200 },
+  { path: '/hytemala/stibsis.html', status: 200 },
+  { path: '/hytemala/Pinsan.html', status: 200 },
+  { path: '/hytemala/jcls.html', status: 200 },
+  { path: '/hytemala/cs/gallery.css', status: 200 },
+  { path: '/hytemala/cs/anime-bg.jpg', status: 200 },
+  { path: '/hytemala/java/gallery.js', status: 200 },
   { path: '/design/port.css', status: 200 },
   { path: '/JavaScript/codis.js', status: 200 },
   { path: '/does-not-exist.html', status: 404 },
   { path: '/../LICENSE', status: 403 }, // path traversal must be blocked
+  { path: '/.git/config', status: 403 }, // VCS metadata must never be served
 ];
 
 let failures = 0;
@@ -188,7 +196,9 @@ server.listen(0, () => {
         res.on('data', (d) => (body += d));
         res.on('end', () => {
           check(t.path + ' -> ' + res.statusCode + ' (expected ' + t.status + ')', res.statusCode === t.status);
-          if (res.statusCode === 200) {
+          // Binary assets (images, fonts) cannot carry a text notice.
+          const isText = /\.(html|css|js|json|txt|svg)$/i.test(t.path);
+          if (res.statusCode === 200 && isText) {
             check(t.path + ': GPL notice served', body.includes('GNU General Public License'));
             if (body.includes('<!DOCTYPE html>')) {
               check(t.path + ': doctype first', /^<!DOCTYPE html>/.test(body.trim()));

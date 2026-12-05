@@ -17,61 +17,71 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 
-const captchaTextBox = document.querySelector(".captch_box input");
-const refreshButton = document.querySelector(".refresh_button");
-const captchaInputBox = document.querySelector(".captch_input input");
-const message = document.querySelector(".message");
-const submitButton = document.querySelector(".button");
+/**
+ * Captcha gate (HOME.html).
+ *
+ * Generates a 5-character code, shows it spaced out, and checks the
+ * visitor's answer. On success it continues to waiting.html.
+ */
+(function () {
+  'use strict';
 
-let captchaText = null;
+  const captchaTextBox = document.querySelector('.captch_box input');
+  const refreshButton = document.querySelector('.refresh_button');
+  const captchaInputBox = document.querySelector('.captch_input input');
+  const message = document.querySelector('.message');
+  const submitButton = document.querySelector('.button');
 
-const generateCaptcha = () => {
-  const randomString = Math.random().toString(36).substring(2, 7);
-  const randomStringArray = randomString.split("");
-  const changeString = randomStringArray.map((char) =>
-    Math.random() > 0.5 ? char.toUpperCase() : char
-  );
-  captchaText = changeString.join("   ");
-  captchaTextBox.value = captchaText;
-};
-
-const refreshBtnClick = () => {
-  generateCaptcha();
-  captchaInputBox.value = "";
-  captchaKeyUpValidate();
-};
-
-const captchaKeyUpValidate = () => {
-  submitButton.classList.toggle("disabled", !captchaInputBox.value);
-
-  if (!captchaInputBox.value) message.classList.remove("active");
-
-  captchaInputBox.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      submitBtnClick();
-    }
-  });
-};
-
-const submitBtnClick = () => {
-  captchaText = captchaText
-    .split("")
-    .filter((char) => char !== " ")
-    .join("");
-  const userInput = captchaInputBox.value.replace(/\s+/g, "");
-  message.classList.add("active");
-  if (userInput === captchaText) {
-    message.textContent = "Tama Kapatid!";
-    message.style.color = "#826afb";
-    window.location.href = "waiting.html";
-  } else {
-    message.textContent = "Mali Kapatid, subukan muli.";
-    message.style.color = "#FF2525";
-    refreshBtnClick();
+  // Bail out quietly if this script is ever loaded on the wrong page.
+  if (!captchaTextBox || !refreshButton || !captchaInputBox || !message || !submitButton) {
+    return;
   }
-};
 
-refreshButton.addEventListener("click", refreshBtnClick);
-captchaInputBox.addEventListener("keyup", captchaKeyUpValidate);
-submitButton.addEventListener("click", submitBtnClick);
-generateCaptcha();
+  let captchaText = '';
+
+  function generateCaptcha() {
+    const randomString = Math.random().toString(36).substring(2, 7);
+    const changeString = randomString.split('').map((char) =>
+      Math.random() > 0.5 ? char.toUpperCase() : char
+    );
+    captchaText = changeString.join('');
+    captchaTextBox.value = changeString.join('   ');
+  }
+
+  function refreshBtnClick() {
+    generateCaptcha();
+    captchaInputBox.value = '';
+    captchaKeyUpValidate();
+  }
+
+  function captchaKeyUpValidate() {
+    submitButton.classList.toggle('disabled', !captchaInputBox.value);
+    if (!captchaInputBox.value) message.classList.remove('active');
+  }
+
+  function submitBtnClick() {
+    // The .disabled class is only visual — guard here so an empty
+    // submit can never pass (or throw on a null captcha).
+    if (!captchaInputBox.value) return;
+    const userInput = captchaInputBox.value.replace(/\s+/g, '');
+    message.classList.add('active');
+    if (userInput === captchaText) {
+      message.textContent = 'Tama Kapatid!';
+      message.style.color = '#826afb';
+      window.location.href = 'waiting.html';
+    } else {
+      message.textContent = 'Mali Kapatid, subukan muli.';
+      message.style.color = '#FF2525';
+      refreshBtnClick();
+    }
+  }
+
+  refreshButton.addEventListener('click', refreshBtnClick);
+  captchaInputBox.addEventListener('keyup', captchaKeyUpValidate);
+  // Registered once (the old code re-registered this on every keyup).
+  captchaInputBox.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitBtnClick();
+  });
+  submitButton.addEventListener('click', submitBtnClick);
+  generateCaptcha();
+})();
