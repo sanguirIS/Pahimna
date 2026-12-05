@@ -343,3 +343,15 @@ html, body {
   color: #171d33;
   background: rgba(23, 29, 51, 0.08);
 }
+
+/* ===== Anime star cursor (site-wide, matches the gallery pages) ===== */
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%23ff2e63' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>") 14 14, auto;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%2300f5d4' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>") 14 14, pointer;
+}

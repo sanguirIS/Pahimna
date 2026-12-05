@@ -151,29 +151,6 @@ body {
     66% { transform: translate(clamp(-14px, -2vmin, -30px), clamp(12px, 2vmin, 25px)) scale(0.95); }
 }
 
-/* Falling sakura petals */
-.anime-bg::before,
-.anime-bg::after {
-    content: "";
-    position: absolute;
-    top: -10%;
-    width: clamp(6px, 1.2vmin, 12px);
-    height: clamp(6px, 1.2vmin, 12px);
-    border-radius: 50% 50% 50% 0;
-    background: linear-gradient(135deg, #ff8fab, #ff2e63);
-    opacity: 0.7;
-    animation: fall linear infinite;
-    will-change: transform;
-}
-
-.anime-bg::before { left: 12%; animation-duration: 14s; }
-.anime-bg::after { left: 72%; animation-duration: 19s; animation-delay: -7s; }
-
-@keyframes fall {
-    0% { transform: translateY(-10vh) rotate(0deg); }
-    100% { transform: translateY(110vh) rotate(720deg); }
-}
-
 h1, h2, h3, h4, h5, h6 {
     color: var(--color-heading);
     font-family: var(--font-heading), sans-serif;
@@ -1175,7 +1152,6 @@ img, video, iframe, .card-custom-image img, .card-custom-image video {
         will-change: auto;
     }
     .orb { animation: none; will-change: auto; }
-    .anime-bg::before, .anime-bg::after { animation: none; will-change: auto; }
     body { animation: none; }
 }
 
@@ -1188,4 +1164,16 @@ img, video, iframe, .card-custom-image img, .card-custom-image video {
     .title-3d-gradient::after {
         display: none;
     }
+}
+
+/* ===== Anime star cursor (site-wide, matches the gallery pages) ===== */
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%23ff2e63' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>") 14 14, auto;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%2300f5d4' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>") 14 14, pointer;
 }
