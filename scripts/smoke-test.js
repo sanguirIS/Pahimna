@@ -43,11 +43,11 @@ const HTML_FILES = [
 const JS_FILES = [
   'JavaScript/babagi.js', 'JavaScript/backtab.js', 'JavaScript/codis.js', 'JavaScript/port.js',
   'JavaScript/security.js', 'JavaScript/theme.js', 'JavaScript/waiting.js',
-  'hytemala/java/bottomnav.js', 'hytemala/java/kalkol.js', 'hytemala/java/pswel.js',
+  'hytemala/java/bottomnav.js', 'hytemala/java/kalkol.js', 'hytemala/java/pswel.js', 'JavaScript/pixel-motion.js',
   'scripts/serve.js', 'scripts/smoke-test.js',
 ];
 const CSS_FILES = [
-  'design/codi.css', 'design/Ohjie.css', 'design/port.css',
+  'design/codi.css', 'design/Ohjie.css', 'design/pixel-motion.css', 'design/port.css',
   'design/TRrules.css', 'design/waiting.css',
   'hytemala/cs/bottomnav.css', 'hytemala/cs/Cousin.css', 'hytemala/cs/gallery.css',
   'hytemala/cs/jakel.css', 'hytemala/cs/jclsfamily.css',
