@@ -93,6 +93,27 @@ body::after {
   position: relative;
 }
 
+/* Soft blurred shadow behind the photo circle (no photo background):
+   a wide, heavily blurred radial glow that reads as a shadow, not artwork. */
+.banner::before {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: min(78vmin, 720px);
+  height: min(56vmin, 520px);
+  content: "";
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255, 46, 99, 0.22) 0%,
+    rgba(123, 44, 191, 0.14) 45%,
+    rgba(15, 5, 36, 0) 72%
+  );
+  filter: blur(46px);
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* --- 3D carousel --- */
 .banner .slider {
   --quantity: 10;
@@ -119,17 +140,9 @@ body::after {
    ring has keyboard focus). Pausing on the whole .banner — which is
    full-screen — stopped the carousel whenever the mouse was anywhere
    on the page. */
-/* Only real pointers get hover-pause; on touch screens :hover sticks
-   after a tap and would freeze the ring permanently. */
-@media (hover: hover) and (pointer: fine) {
-  .banner .slider:hover {
-    animation-play-state: paused;
-  }
-}
-
-.banner .slider:focus-within {
-  animation-play-state: paused;
-}
+/* The ring never stops: no hover, focus or tap pauses it. Previously
+   hovering anywhere near the photos froze the carousel, which read as a
+   broken gallery. Motion is only disabled for prefers-reduced-motion. */
 
 .banner .slider .item {
   position: absolute;
@@ -138,7 +151,8 @@ body::after {
       calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)
     )
     translateZ(clamp(110px, 30vmin, 420px));
-  box-shadow: 0 0 clamp(10px, 2vmin, 20px) rgba(0, 245, 212, 0.15);
+  box-shadow: 0 12px clamp(24px, 5vmin, 56px) rgba(0, 0, 0, 0.45),
+    0 0 clamp(14px, 3vmin, 30px) rgba(0, 245, 212, 0.12);
   border-radius: 10px;
   overflow: hidden;
   -webkit-backface-visibility: hidden;
