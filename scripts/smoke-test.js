@@ -43,7 +43,7 @@ const HTML_FILES = [
 const JS_FILES = [
   'JavaScript/babagi.js', 'JavaScript/backtab.js', 'JavaScript/codis.js', 'JavaScript/port.js',
   'JavaScript/security.js', 'JavaScript/theme.js', 'JavaScript/waiting.js',
-  'hytemala/java/bottomnav.js', 'hytemala/java/gallery.js', 'hytemala/java/kalkol.js', 'hytemala/java/pswel.js',
+  'hytemala/java/bottomnav.js', 'hytemala/java/kalkol.js', 'hytemala/java/pswel.js',
   'scripts/serve.js', 'scripts/smoke-test.js',
 ];
 const CSS_FILES = [
@@ -66,8 +66,9 @@ const HTTP_TARGETS = [
   { path: '/hytemala/Pinsan.html', status: 200 },
   { path: '/hytemala/jcls.html', status: 200 },
   { path: '/hytemala/cs/gallery.css', status: 200 },
-  { path: '/hytemala/cs/anime-bg.jpg', status: 200 },
-  { path: '/hytemala/java/gallery.js', status: 200 },
+  { path: '/hytemala/cs/anime-sti.jpg', status: 200 },
+  { path: '/hytemala/cs/anime-cousin.jpg', status: 200 },
+  { path: '/hytemala/cs/anime-family.jpg', status: 200 },
   { path: '/design/port.css', status: 200 },
   { path: '/JavaScript/codis.js', status: 200 },
   { path: '/does-not-exist.html', status: 404 },

@@ -20,5 +20,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
    All layout lives in gallery.css so the three galleries stay aligned. */
 :root {
   --gallery-gradient: linear-gradient(135deg, #0f0524 0%, #1b2a4e 40%, #3d1b4e 60%, #0f0524 100%);
+  --gallery-bg-image: url(anime-family.jpg);
   --gallery-model-image: url(jcls-removebg-preview.png);
 }
