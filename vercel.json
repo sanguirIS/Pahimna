@@ -15,9 +15,27 @@
       ]
     },
     {
-      "source": "/(design|JavaScript|hytemala/cs|hytemala/java|assets|fonts)/(.*)",
+      "source": "/(.*).html",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(design|JavaScript|hytemala/cs|hytemala/java|assets|fonts)/(.*).(css|js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(design|JavaScript|hytemala/cs|hytemala/java|assets|fonts|hytemala/pic)/(.*).(png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|ttf)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, immutable" }
       ]
     }
   ]
