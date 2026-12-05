@@ -47,7 +47,7 @@ const JS_FILES = [
   'scripts/serve.js', 'scripts/smoke-test.js',
 ];
 const CSS_FILES = [
-  'design/codi.css', 'design/Ohjie.css', 'design/pixel-motion.css', 'design/port.css',
+  'design/codi.css', 'design/cursor.css', 'design/Ohjie.css', 'design/pixel-motion.css', 'design/port.css',
   'design/TRrules.css', 'design/waiting.css',
   'hytemala/cs/bottomnav.css', 'hytemala/cs/Cousin.css', 'hytemala/cs/gallery.css',
   'hytemala/cs/jakel.css', 'hytemala/cs/jclsfamily.css',
@@ -67,6 +67,9 @@ const HTTP_TARGETS = [
   { path: '/hytemala/jcls.html', status: 200 },
   { path: '/hytemala/cs/gallery.css', status: 200 },
   { path: '/design/port.css', status: 200 },
+  { path: '/design/cursor.css', status: 200 },
+  { path: '/design/cursor-star.png', status: 200 },
+  { path: '/design/cursor-star-pointer.png', status: 200 },
   { path: '/JavaScript/codis.js', status: 200 },
   { path: '/does-not-exist.html', status: 404 },
   { path: '/../LICENSE', status: 403 }, // path traversal must be blocked

@@ -36,9 +36,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --gallery-accent2: #00f5d4;
   --gallery-accent3: #fee440;
   --gallery-ink: #25283b;
-  /* Friendly anime star cursor (matches the anime background) */
-  --gallery-cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%23ff2e63' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>");
-  --gallery-cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.7 7.6L24 12l-7.3 2.4L14 22l-2.7-7.6L4 12l7.3-2.4z' fill='%2300f5d4' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>");
+  /* Star cursor lives in design/cursor.css (loaded last on every page). */
 }
 
 * {
@@ -67,14 +65,6 @@ body {
   position: relative;
   font-family: Poppins, system-ui, sans-serif;
   color: #fff;
-  cursor: var(--gallery-cursor) 14 14, auto;
-}
-
-a,
-button,
-summary,
-[role="button"] {
-  cursor: var(--gallery-cursor-pointer) 14 14, pointer;
 }
 
 @keyframes aurora {

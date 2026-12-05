@@ -1,0 +1,63 @@
+/*
+Pahimna - personal website and creative hub.
+Copyright (C) 2026 DJKAM & DEVKLENN
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/* ==========================================================================
+   Anime star cursor — ONE definition for the whole site.
+
+   Why this file:
+   The cursor used to be repeated inside every page stylesheet, where each
+   page's own "cursor: pointer" rules (buttons, cards, nav links, bottom nav)
+   beat it and left parts of the site with the normal arrow. This file is
+   loaded LAST on every page and uses !important plus a universal selector,
+   so every element on every page shows the star.
+
+   PNG is used instead of inline SVG: SVG cursors are not supported in Safari
+   and are inconsistent in Edge, PNG works everywhere. 32x32 is the widest
+   cursor Firefox accepts, and the hot spot is the star's centre (16,16).
+
+   - Pink star  = normal pointer
+   - Teal star  = anything clickable (links, buttons, inputs, labels)
+   ========================================================================== */
+
+html body,
+html body * {
+  cursor: url("cursor-star.png") 16 16, auto !important;
+}
+
+html body a,
+html body button,
+html body summary,
+html body label,
+html body select,
+html body textarea,
+html body input,
+html body [role="button"],
+html body [role="link"],
+html body [role="tab"],
+html body [onclick],
+html body .btn {
+  cursor: url("cursor-star-pointer.png") 16 16, pointer !important;
+}
+
+/* Keep the star off decorative layers so it never blocks drag/selection
+   behaviour of the page's own artwork. */
+html body canvas,
+html body svg,
+html body .pixel-motion {
+  cursor: inherit !important;
+}
