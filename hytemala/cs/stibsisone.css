@@ -20,6 +20,5 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
    All layout lives in gallery.css so the three galleries stay aligned. */
 :root {
   --gallery-gradient: linear-gradient(135deg, #0f0524 0%, #1a0b2e 40%, #2d1b4e 60%, #0f0524 100%);
-  --gallery-bg-image: url(anime-sti.jpg);
   --gallery-model-image: url(sti-removebg-preview.png);
 }

@@ -31,7 +31,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 :root {
   --gallery-gradient: linear-gradient(135deg, #0f0524 0%, #1a0b2e 40%, #2d1b4e 60%, #0f0524 100%);
-  --gallery-bg-image: none;
   --gallery-model-image: none;
   --gallery-accent: #ff2e63;
   --gallery-accent2: #00f5d4;
@@ -84,21 +83,8 @@ summary,
   100% { background-position: 0% 50%; }
 }
 
-/* Friendly modern anime background — each page picks its own art
-   (school / cousins / family) via --gallery-bg-image */
-body::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image: var(--gallery-bg-image);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Soft dark overlay so the title text stays readable over the art */
+/* Clean shadow look: no photo background, just a soft dark
+   vignette over the page gradient so the carousel and title pop */
 body::after {
   position: absolute;
   inset: 0;
