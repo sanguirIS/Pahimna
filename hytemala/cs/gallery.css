@@ -444,6 +444,6 @@ body::after {
 
 /* Pixel Motion layer sits above the dark vignette but below the ring (z 2)
    and the title (z 3), so the falling pixels stay visible on the galleries. */
-.pixel-motion {
+body > .pixel-motion {
   z-index: 1;
 }
