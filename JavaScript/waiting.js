@@ -17,23 +17,35 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 
-let circularProgress = document.querySelector(".circular-progress"),
-    progressValue = document.querySelector(".progress-value");
+/**
+ * Loading gate (waiting.html): animates a circular progress ring
+ * from 0% to 100%, then continues to the terms page.
+ */
+(function () {
+  'use strict';
 
-let progressStartValue = 0,
-    progressEndValue = 100,
-    speed = 50;
+  const circularProgress = document.querySelector('.circular-progress');
+  const progressValue = document.querySelector('.progress-value');
 
-let progress = setInterval(() => {
+  // Bail out quietly if this script is ever loaded on the wrong page.
+  if (!circularProgress || !progressValue) return;
+
+  let progressStartValue = 0;
+  const progressEndValue = 100;
+  const speed = 50;
+
+  const progress = setInterval(() => {
     progressStartValue++;
 
-    progressValue.textContent = `${progressStartValue}%`;
-    circularProgress.style.background = `conic-gradient(#ff2e63 ${progressStartValue * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
+    progressValue.textContent = progressStartValue + '%';
+    circularProgress.style.background =
+      'conic-gradient(#ff2e63 ' + progressStartValue * 3.6 + 'deg, rgba(255,255,255,0.12) 0deg)';
 
     if (progressStartValue >= progressEndValue) {
-        clearInterval(progress);
-        setTimeout(() => {
-            window.location.href = "terms&regulation.html";
-        }, 400);
+      clearInterval(progress);
+      setTimeout(() => {
+        window.location.href = 'terms&regulation.html';
+      }, 400);
     }
-}, speed);
+  }, speed);
+})();

@@ -32,7 +32,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
     --color-accent1: #7b2cbf;
     --color-accent2: #00f5d4;
     --color-accent3: #fee440;
-    --sidbar-width: 240px;
+    --sidebar-width: 240px;
+    --sidbar-width: var(--sidebar-width); /* legacy alias */
     --font-base: "Poppins";
     --font-heading: "Bai Jamjuree";
     --box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
@@ -46,11 +47,44 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Anchored sections clear the fixed navigation on every screen size */
+section[id] {
+    scroll-margin-top: 24px;
+}
+
+@media (max-width: 991.98px) {
+    section[id] {
+        scroll-margin-top: 12px;
+        scroll-margin-bottom: 88px;
+    }
+}
+
+/* Fluid, balanced headings: text scales continuously from phone to laptop */
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+/* Media never overflows its card on narrow screens */
+img, video {
+    max-width: 100%;
+}
+
+/* Visible keyboard focus for links and controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--color-brand2);
+    outline-offset: 2px;
+}
+
 body {
     background-color: var(--color-base2);
     color: var(--color-body);
     font-family: var(--font-base), sans-serif;
-    font-size: 16px;
+    font-size: clamp(15px, 0.9rem + 0.25vw, 16px);
     line-height: 1.7;
     letter-spacing: 0.2px;
     overflow-x: hidden;

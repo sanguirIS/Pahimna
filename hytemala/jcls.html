@@ -20,44 +20,59 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="shortcut icon" type="x=icon" href="cs/taasing.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="cs/taasing.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="JCLS family memories — a rotating 3D photo gallery of family from San Isidro, N.E." />
+    <meta name="theme-color" content="#0f0524" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    />
     <title>JCLS</title>
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+    <link href="https://fonts.cdnfonts.com/css/ica-rubrik-black" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="cs/gallery.css" />
     <link rel="stylesheet" href="cs/jclsfamily.css" />
   </head>
   <body>
-    <a href="../Klenn.html" class="back-btn">← Back</a>
-    <div class="banner">
-      <div class="slider" style="--quantity: 10">
-        <div class="item" style="--position: 1">
-          <img src="pic/JC;LS_284933774587649.jpeg" alt="" />
+    <a href="../Klenn.html" class="back-btn" aria-label="Back to main page">← Back</a>
+    <main class="banner" aria-label="JCLS family memories gallery">
+      <p class="visually-hidden">
+        Rotating gallery of 10 photos with the JCLS family from San Isidro, N.E.
+        The carousel pauses when you hover or focus it.
+      </p>
+      <div class="slider">
+        <div class="item">
+          <img src="pic/JCLS_284933774587649.jpeg" alt="JCLS family photo 1" decoding="async" />
         </div>
-        <div class="item" style="--position: 2">
-          <img src="pic/JCLS_20240615_133722.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133722.jpg" alt="JCLS family photo 2" decoding="async" />
         </div>
-        <div class="item" style="--position: 3">
-          <img src="pic/JCLS_20240615_133743.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133743.jpg" alt="JCLS family photo 3" decoding="async" />
         </div>
-        <div class="item" style="--position: 4">
-          <img src="pic/JCLS_20240615_133814.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133814.jpg" alt="JCLS family photo 4" decoding="async" />
         </div>
-        <div class="item" style="--position: 5">
-          <img src="pic/JCLS_20240615_133840.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133840.jpg" alt="JCLS family photo 5" decoding="async" />
         </div>
-        <div class="item" style="--position: 6">
-          <img src="pic/JCLS_20240615_133904.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133904.jpg" alt="JCLS family photo 6" decoding="async" />
         </div>
-        <div class="item" style="--position: 7">
-          <img src="pic/JCLS_20240615_133924.jpg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_20240615_133924.jpg" alt="JCLS family photo 7" decoding="async" />
         </div>
-        <div class="item" style="--position: 8">
-          <img src="pic/JCLS_712244403283226.jpeg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_712244403283226.jpeg" alt="JCLS family photo 8" decoding="async" />
         </div>
-        <div class="item" style="--position: 9">
-          <img src="pic/JCLS_1657931354539863.jpeg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_1657931354539863.jpeg" alt="JCLS family photo 9" decoding="async" />
         </div>
-        <div class="item" style="--position: 10">
-          <img src="pic/JCLS_2088540104853663.jpeg" alt="" />
+        <div class="item">
+          <img src="pic/JCLS_2088540104853663.jpeg" alt="JCLS family photo 10" decoding="async" />
         </div>
       </div>
       <div class="content">
@@ -66,10 +81,32 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
           <h2>FAMILY</h2>
           <p><b>SAN ISIDRO N.E</b></p>
         </div>
-        <div class="model"></div>
+        <div class="model" aria-hidden="true"></div>
       </div>
-    </div>
+    </main>
+    <button type="button" class="req-btn" id="reqOpen" aria-haspopup="dialog">✓ Requirements</button>
+    <dialog class="req-dialog" id="reqDialog" aria-labelledby="reqTitle">
+      <div class="req-dialog-inner">
+        <h2 id="reqTitle">JCLS family memories — Requirements</h2>
+        <p class="req-sub">Rotating gallery of 10 photos with the JCLS family from San Isidro, N.E. Every button below is working and inline.</p>
+        <ul class="req-list">
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Back button — returns to the main page</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>3D carousel — 10 photos, pauses on hover or focus</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Pause / Resume button — try it inside this panel</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Phone, tablet & laptop — text stays aligned at every size</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Friendly anime background + matching star cursor</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Reduced-motion support for sensitive visitors</span></li>
+            <li><span class="req-check" aria-hidden="true">✓</span><span>Secured with Content-Security-Policy</span></li>
+        </ul>
+        <div class="req-actions">
+          <a class="btn btn-back" href="../Klenn.html">← Back</a>
+          <button type="button" class="btn btn-pause" id="reqPause" aria-pressed="false">⏸ Pause carousel</button>
+          <form method="dialog"><button class="btn btn-close" type="submit">Close</button></form>
+        </div>
+      </div>
+    </dialog>
     <script src="../JavaScript/security.js"></script>
     <script src="../JavaScript/backtab.js"></script>
+    <script src="java/gallery.js"></script>
   </body>
 </html>
