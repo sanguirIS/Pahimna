@@ -68,7 +68,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
             }
             link.setAttribute('data-secure', encoded);
             link.removeAttribute('href');
-            link.style.cursor = 'pointer';
             link.addEventListener('click', function (e) {
                 e.preventDefault();
                 const data = this.getAttribute('data-secure');
